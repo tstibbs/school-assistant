@@ -4,7 +4,8 @@ jest.doMock('@aws-sdk/client-s3', () => ({
 	S3Client: jest.fn(() => ({
 		send: jest.fn()
 	})),
-	GetObjectCommand: jest.fn(input => ({input}))
+	GetObjectCommand: jest.fn(input => ({input})),
+	HeadObjectCommand: jest.fn()
 }))
 
 import {DATA_FILE, EVENT_VIEW_FILE} from '../../src/database/dbConstants.js'
