@@ -35,8 +35,17 @@ export async function fetchContent(extractorConfig, data) {
 
 		const page = await context.newPage()
 
-		// Set default operation timeout to 30s so it doesn't hang until Lambda times out
-		page.setDefaultTimeout(30000)
+		// Forward JavaScript console logs from the Chromium page to the extractor logs
+		page.on('console', message => {
+			console.log(`[chromium:${message.type()}] ${message.text()}`)
+		})
+
+		// Forward uncaught page exceptions as well
+		page.on('pageerror', error => {
+			console.error(`[chromium:pageerror] ${error.stack || error.message}`)
+		})
+
+		page.setDefaultTimeout(90000)
 
 		// Block non-essential heavy resources (images, fonts, stylesheets, media) to keep memory low
 		await page.route('**/*', route => {
@@ -50,11 +59,11 @@ export async function fetchContent(extractorConfig, data) {
 		// Set up network response listener with explicit 25s timeout
 		const responsePromise = page.waitForResponse(
 			response => new RegExp(`/s/[^/]+/get`).test(response.url()) && response.status() === 200,
-			{timeout: 25000}
+			{timeout: 90000}
 		)
 
 		// Navigate to page
-		await page.goto(targetPageUrl, {waitUntil: 'domcontentloaded', timeout: 25000})
+		await page.goto(targetPageUrl, {waitUntil: 'domcontentloaded', timeout: 90000})
 
 		// Await API response
 		const targetResponse = await responsePromise // don't collapse into the line below
