@@ -96,10 +96,12 @@ async function processOneObject(bucket, key) {
 //exported just for tests
 export async function runAllExtractors(inputId, inputData) {
 	const input = config.inputs[inputId]
-	const extractorConfigs = input.extractors.map(extractorId => config.extractors[extractorId])
 	let lastOutput = inputData
-	for (const extractorConfig of extractorConfigs) {
-		const extractor = await extractors[extractorConfig.type]()
+	for (const extractorId of input.extractors) {
+		const extractorConfig = config.extractors[extractorId]
+		const {type} = extractorConfig
+		console.log(`\n=====================\n\nRunning extractor ${extractorId} (${type})`)
+		const extractor = await extractors[type]()
 		lastOutput = await extractor(extractorConfig, lastOutput)
 	}
 	return lastOutput
