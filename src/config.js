@@ -86,3 +86,7 @@ export function validateConfig(config) {
 }
 
 export const config = loadConfig()
+
+export function isExtractionTestMode() {
+	return process.env.EXTRACTION_TEST_MODE == 'true'
+}

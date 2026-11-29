@@ -1,12 +1,27 @@
 import {BedrockRuntimeClient, ConverseCommand} from '@aws-sdk/client-bedrock-runtime'
 
-import {config} from '../config.js'
+import {config, isExtractionTestMode} from '../config.js'
 
 const MAX_TOKENS = 4000
 
 const client = new BedrockRuntimeClient()
 
+const stubResponses = {
+	events: JSON.stringify([
+		{
+			start_date: '10-06',
+			end_date: '10-07',
+			event: 'Stub Event - This is a stubbed response in test mode'
+		}
+	]),
+	query: 'This is a stubbed query response in test mode.'
+}
+
 export async function extractEventsFromText(extractorConfig, fileText) {
+	if (isExtractionTestMode()) {
+		console.log('[BEDROCK STUB MODE] extractEventsFromText returning stub response')
+		return stubResponses.events
+	}
 	const {prompt, modelId} = extractorConfig
 	const conversation = [
 		{
@@ -34,6 +49,10 @@ export async function extractEventsFromText(extractorConfig, fileText) {
 }
 
 export async function extractEventsFromPdf(extractorConfig, fileBody) {
+	if (isExtractionTestMode()) {
+		console.log('[BEDROCK STUB MODE] extractEventsFromPdf returning stub response')
+		return stubResponses.events
+	}
 	const {prompt, modelId} = extractorConfig
 	const conversation = [
 		{
@@ -67,6 +86,10 @@ export async function extractEventsFromPdf(extractorConfig, fileBody) {
 }
 
 export async function query(prompt) {
+	if (isExtractionTestMode()) {
+		console.log('[BEDROCK STUB MODE] query returning stub response')
+		return stubResponses.query
+	}
 	const conversation = [
 		{
 			role: 'user',

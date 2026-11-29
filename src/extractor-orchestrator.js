@@ -4,7 +4,7 @@ import {S3Client, GetObjectCommand, PutObjectCommand} from '@aws-sdk/client-s3'
 import {buildErrorNotifyingLambdaHandler} from '@tstibbs/cloud-core-utils/src/utils/lambda.js'
 
 import {updateAllData} from './database/writer.js'
-import {config} from './config.js'
+import {config, isExtractionTestMode} from './config.js'
 import {FileContent} from './extractors/file-content.js'
 
 const extractors = {
@@ -58,7 +58,7 @@ async function processOneObject(bucket, key) {
 	// Check if hash has changed
 	const hasChanged = await hashHasChanged(bucket, hashKey, incomingHash)
 
-	if (!hasChanged) {
+	if (!hasChanged && !isExtractionTestMode()) {
 		console.log(`File hash unchanged for ${inputId}, skipping extraction`)
 		return
 	}
@@ -67,28 +67,30 @@ async function processOneObject(bucket, key) {
 
 	const outputData = await runAllExtractors(inputId, new FileContent(fileBody))
 
-	//write this input's data
-	await s3Client.send(
-		new PutObjectCommand({
-			Bucket: bucket,
-			Key: `${inputId}/data.json`,
-			Body: outputData.asString(),
-			ContentType: 'application/json'
-		})
-	)
+	if (!isExtractionTestMode()) {
+		//write this input's data
+		await s3Client.send(
+			new PutObjectCommand({
+				Bucket: bucket,
+				Key: `${inputId}/data.json`,
+				Body: outputData.asString(),
+				ContentType: 'application/json'
+			})
+		)
 
-	//now update all data
-	await updateAllData(bucket)
+		//now update all data
+		await updateAllData(bucket)
 
-	// Store the hash for future comparisons, only if everything completed successfully
-	await s3Client.send(
-		new PutObjectCommand({
-			Bucket: bucket,
-			Key: hashKey,
-			Body: incomingHash,
-			ContentType: 'text/plain'
-		})
-	)
+		// Store the hash for future comparisons, only if everything completed successfully
+		await s3Client.send(
+			new PutObjectCommand({
+				Bucket: bucket,
+				Key: hashKey,
+				Body: incomingHash,
+				ContentType: 'text/plain'
+			})
+		)
+	}
 }
 
 //exported just for tests
