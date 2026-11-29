@@ -4,8 +4,7 @@ import {chromium as playwright} from 'playwright-core'
 import {FileContent} from './file-content.js'
 
 export async function fetchContent(extractorConfig, data) {
-	const swayId = data.parseJson()
-	const targetPageUrl = `https://sway.cloud.microsoft/${swayId}`
+	const targetPageUrl = data.parseJson()
 	console.log(targetPageUrl)
 	let browser = null
 
@@ -50,7 +49,7 @@ export async function fetchContent(extractorConfig, data) {
 
 		// Set up network response listener with explicit 25s timeout
 		const responsePromise = page.waitForResponse(
-			response => response.url().includes(`/s/${swayId}/get`) && response.status() === 200,
+			response => new RegExp(`/s/[^/]+/get`).test(response.url()) && response.status() === 200,
 			{timeout: 25000}
 		)
 
