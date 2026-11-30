@@ -15,7 +15,8 @@ jest.unstable_mockModule('../src/config.js', () => ({
 				expression: '$.items[0].name'
 			}
 		}
-	}
+	},
+	isExtractionTestMode: () => false
 }))
 const {runAllExtractors} = await import('../src/extractor-orchestrator.js')
 

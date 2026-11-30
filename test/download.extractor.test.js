@@ -14,7 +14,8 @@ jest.unstable_mockModule('../src/config.js', () => ({
 				type: 'download'
 			}
 		}
-	}
+	},
+	isExtractionTestMode: () => false
 }))
 const {runAllExtractors} = await import('../src/extractor-orchestrator.js')
 

@@ -21,7 +21,8 @@ jest.unstable_mockModule('../src/config.js', () => ({
 	config: {
 		...unmockedConfig,
 		inputs: mockInputs
-	}
+	},
+	isExtractionTestMode: () => false
 }))
 
 async function importQueryServiceWithInputs(inputs) {
