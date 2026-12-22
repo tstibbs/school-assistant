@@ -32,8 +32,8 @@
 		"zod": "^3.24.2"
 	},
 	"devDependencies": {
-		"aws-cdk": "2.1142.0",
-		"aws-cdk-lib": "2.270.0",
+		"aws-cdk": "2.1151.0",
+		"aws-cdk-lib": "2.279.0",
 		"esbuild": "^0.28.2",
 		"husky": "^9.1.7",
 		"jest": "^30.5.2",
