@@ -54,8 +54,8 @@ flowchart TD
 
 ### Prerequisites
 
-- **Node.js**: `>= 22`
-- **pnpm**: `>= 10`
+- **Node.js**: `>= 26`
+- **pnpm**: `>= 12`
 - **AWS Credentials**: Configured locally (the AWS CLI is not required; the CDK interacts directly with AWS APIs using environment variables or `~/.aws/credentials` profiles).
 - **Amazon Alexa Developer Account**: Required to register and host the Alexa skill.
 

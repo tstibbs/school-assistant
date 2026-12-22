@@ -4,12 +4,12 @@
 	"devEngines": {
 		"runtime": {
 			"name": "node",
-			"version": "22",
+			"version": "26",
 			"onFail": "error"
 		},
 		"packageManager": {
 			"name": "pnpm",
-			"version": "12.5.1",
+			"version": "12",
 			"onFail": "error"
 		}
 	},
