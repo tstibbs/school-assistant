@@ -147,7 +147,7 @@ const ErrorHandler = {
 	}
 }
 
-export const handler = SkillBuilders.custom()
+const skill = SkillBuilders.custom()
 	.addRequestHandlers(
 		LaunchRequestHandler,
 		GetEventsByDateIntentHandler,
@@ -157,4 +157,8 @@ export const handler = SkillBuilders.custom()
 		CancelAndStopIntentHandler
 	)
 	.addErrorHandlers(ErrorHandler)
-	.lambda()
+	.create()
+
+export const handler = async (event, context) => {
+	return skill.invoke(event, context)
+}
