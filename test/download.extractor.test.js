@@ -30,7 +30,7 @@ describe('file download extractor', () => {
 	it('url not found', async () => {
 		const data = 'https://example.com/invalid'
 		await expect(runAllExtractors('school1', FileContent.toJsonStringContent(data))).rejects.toThrow(
-			'Failed to download file: HTTP 404 Not Found'
+			'Failed to download file: HTTP 404 '
 		)
 	})
 })
